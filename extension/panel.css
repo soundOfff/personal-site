@@ -1,0 +1,403 @@
+/* The side panel, in the site's flood style: paper, one cobalt, solid hairlines. */
+
+@font-face {
+  font-family: 'Library Geist';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('fonts/geist-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Library Newsreader';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Library Newsreader';
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/newsreader-latin-wght-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Library Mono';
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:active {
+  transform: translateY(2px);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+  transform: none;
+}
+a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--blue);
+  color: var(--paper);
+}
+[hidden] {
+  display: none !important;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 16px 20px 28px;
+}
+.mono,
+label,
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.muted {
+  color: var(--muted);
+}
+
+/* Header: the site's pill, with the three views as its nav. */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  margin-bottom: 24px;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid var(--header-line);
+  border-radius: 24px;
+}
+.wordmark {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.star {
+  width: 21px;
+  height: 21px;
+  margin-right: auto;
+  color: var(--blue);
+}
+.top nav {
+  display: flex;
+}
+.top nav button {
+  padding: 8px 5px;
+  background: none;
+  border: 0;
+  font-size: 12px;
+}
+.top nav span {
+  opacity: 0;
+}
+.top nav button[aria-current='page'] {
+  color: var(--blue);
+}
+.top nav button[aria-current='page'] span {
+  opacity: 1;
+}
+
+/* Type and blocks */
+
+.eyebrow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+}
+.title {
+  margin: 10px 0 14px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  overflow-wrap: break-word;
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.field input,
+.field select {
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  font-size: 15px;
+}
+.field textarea {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-size: 15px;
+  resize: vertical;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-size: 15px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.button.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--paper);
+}
+.small-link {
+  padding: 0 0 4px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.status.ok {
+  color: var(--blue);
+}
+.status.error {
+  color: var(--ink);
+}
+.status.error::before {
+  content: 'Stopped: ';
+}
+
+/* The agent: cells march under a field it is reading for, and a blue rule marks what it wrote. */
+
+.agent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--blue);
+}
+.march {
+  width: 57px;
+  height: 7px;
+}
+.march,
+.field.reading input,
+.field.reading select {
+  background: repeating-linear-gradient(90deg, var(--blue) 0 12px, transparent 12px 15px) 0 100% /
+    calc(100% + 15px) 3px no-repeat;
+  animation: march 0.5s linear infinite;
+}
+.march {
+  background-size: calc(100% + 15px) 7px;
+}
+.field.reading input,
+.field.reading select {
+  border-bottom-color: transparent;
+}
+.field.writing input,
+.field.writing select {
+  border-bottom-color: var(--blue);
+  box-shadow: 0 1px 0 var(--blue);
+  color: var(--blue);
+}
+.field.settle input,
+.field.settle select {
+  animation: settle 1s var(--ease);
+}
+@keyframes march {
+  to {
+    background-position-x: -15px;
+  }
+}
+@keyframes settle {
+  from {
+    border-bottom-color: var(--blue);
+    box-shadow: 0 1px 0 var(--blue);
+    color: var(--blue);
+  }
+}
+
+/* Quote limit: the reading-progress cells, with a mark at a quarter. */
+
+.cells {
+  position: relative;
+  width: 297px;
+  max-width: 100%;
+  height: 18px;
+  overflow: hidden;
+}
+.cells span {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: 12px;
+}
+.cells .all {
+  width: 297px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 12px, transparent 12px 15px);
+}
+.cells .used {
+  background: repeating-linear-gradient(90deg, var(--blue) 0 12px, transparent 12px 15px);
+}
+.cells .limit {
+  top: 0;
+  left: 73px;
+  width: 1px;
+  height: 18px;
+  background: var(--ink);
+}
+
+/* Rows: highlights in a draft, and articles in the list. */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: 12px;
+  border-top: 1px solid var(--line);
+}
+.row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.row-top .mono {
+  color: var(--blue);
+}
+.quote {
+  display: -webkit-box;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.note {
+  font-size: 14px;
+}
+.article-name {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+.group-title {
+  margin-top: 8px;
+  padding-bottom: 10px;
+}
+.empty {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .top nav button:hover span {
+    opacity: 1;
+  }
+  .button:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .button.primary:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+  }
+  .small-link:hover {
+    color: var(--blue);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

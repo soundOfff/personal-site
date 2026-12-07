@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Library",
+  "description": "Highlight what you read, keep drafts, and publish them to the Library on your site.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAk6WmSQqMrQteOV5gw5q9tx3p9UoSgzUBB0uCmoBuQ1VaSSKKyHBa70NeuF/2M4Uko2TgTlSYkAUk9xdyGH8NlJyEYFa52zYwYaCGQae6oMXFB+pZSUfvcA3Znppnrcum5eXGdt8ZrenYxWgW821+3F5WTwcEstxvUK18uRlpclvRVQ7gqC3JmFGw6ylLIoMkN7Giqr16ENNtKqXmz3BMRYsf+e5S5vcXhvUJh5AVXbminQ+UOoKNMrb6+DqzQ4uUq0vHOO+RRxSiG0c8oXvPvEqnByZ/rpp2wAL5MV6gcHm7VKQpI2AJD1o5HWqma2VzmdEX0D0bgL0FCCeEJN2dHwIDAQAB",
+  "permissions": ["storage", "sidePanel", "tabs"],
+  "host_permissions": ["https://api.github.com/*", "https://openrouter.ai/*"],
+  "action": {
+    "default_title": "Open the Library panel"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["lib.js", "store.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/*.woff2", "tokens.css", "content.css"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

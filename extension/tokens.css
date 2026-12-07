@@ -1,0 +1,20 @@
+/*
+ * The site's tokens, copied from the :root block at the top of src/styles/flood.css.
+ * Change both together. :host makes the same values reach the popover's shadow root.
+ */
+:root,
+:host {
+  --paper: #f7f3e9;
+  --paper-card: #fffdf7;
+  --ink: #182126;
+  --blue: #0024cc;
+  --blue-ring: #0024cc14;
+  --blue-soft: #dfe3ff;
+  --muted: #566064;
+  --line: #c8c6b8;
+  --header-line: #18212624;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --serif: 'Library Newsreader', Georgia, serif;
+  --sans: 'Library Geist', Arial, sans-serif;
+  --mono: 'Library Mono', ui-monospace, monospace;
+}
