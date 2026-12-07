@@ -1,0 +1,171 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  QUOTE_LIMIT,
+  formatDate,
+  isEdition,
+  layoutEdition,
+  publicLibrary,
+} from '../../lib/library';
+
+export const getStaticPaths = (async () => {
+  const entries = await publicLibrary();
+  return entries.filter(isEdition).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { data } = entry;
+const edition = layoutEdition(data);
+if (edition.share > QUOTE_LIMIT) {
+  console.warn(
+    `[library] ${entry.id} quotes ${Math.round(edition.share * 100)}% of its source; the limit is ${QUOTE_LIMIT * 100}%.`,
+  );
+}
+
+const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
+const number = (n: number) => n.toLocaleString('en-GB');
+const capital = (word: string) => word[0].toUpperCase() + word.slice(1);
+const quoted = edition.map.filter(Boolean).length;
+const description = `${data.title} by ${data.author}, in excerpts, with notes by Tomas Brasca.`;
+---
+
+<BaseLayout title={`${data.title}, annotated · Tomas Brasca`} description={description}>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+      <header class="article-top">
+        <a class="back" href="/library">Back to the library</a>
+        <p class="eyebrow">Annotated edition</p>
+        <h1>{data.title}</h1>
+        <p class="dek">
+          By {data.author}, in excerpts, with my notes beside it.
+          <a href={data.url} rel="noopener">Read the original</a>
+        </p>
+        <div class="article-meta">
+          <span>{data.author}</span>
+          {data.published && <span>{data.published}</span>}
+          <span>First read {formatDate(data.firstRead)}</span>
+          <span>Last annotated {formatDate(data.lastAnnotated)}</span>
+          <span>
+            {number(edition.quotedWords)}
+            {data.words && `of about ${number(data.words)}`} words quoted
+          </span>
+        </div>
+        {
+          edition.map.length > 0 && (
+            <div class="essay-map">
+              <span>Map of the source / {count(edition.map.length, 'paragraph')}</span>
+              <span
+                class="essay-cells"
+                role="img"
+                aria-label={`${quoted} of the ${count(edition.map.length, 'paragraph')} quoted, ${edition.map.length - quoted} skipped`}
+              >
+                {edition.map.map((isQuoted) => (
+                  <span class:list={{ quoted: isQuoted }} />
+                ))}
+              </span>
+              <span class="essay-key">
+                <span class="quoted">Quoted</span>
+                <span>Skipped</span>
+                <span class="mine">Tomas</span>
+              </span>
+            </div>
+          )
+        }
+      </header>
+      <article class="edition" data-progress>
+        {
+          edition.items.map((item) => {
+            if (item.kind === 'bridge') {
+              return (
+                <div class="bridge">
+                  <span
+                    class="bridge-cells"
+                    style={`width: ${Math.min(item.skipped, 20) * 15 - 3}px`}
+                    aria-hidden="true"
+                  />
+                  <span class="meta">Skipped / {count(item.skipped, 'paragraph')}</span>
+                  <p>
+                    {item.text}
+                    <a href={data.url} rel="noopener">
+                      Continue at the original
+                    </a>
+                  </p>
+                </div>
+              );
+            }
+            if (item.kind === 'addition') {
+              return (
+                <div class="addition">
+                  <p class="eyebrow">Tomas adds / {formatDate(item.date)}</p>
+                  <p>{item.text}</p>
+                </div>
+              );
+            }
+            const { highlight, note } = item;
+            return (
+              <div class="edition-row">
+                <div class="passage">
+                  <div class="passage-head">
+                    <p class="eyebrow">
+                      {highlight.heading ?? `Paragraph ${highlight.paragraph + 1}`}
+                      {highlight.motif && <span class="muted">{highlight.motif}</span>}
+                    </p>
+                    {note && (
+                      <button
+                        class="note-pin"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label={`Draw the line to note ${note}`}
+                      >
+                        {note}
+                      </button>
+                    )}
+                  </div>
+                  <blockquote cite={data.url}>{highlight.quote}</blockquote>
+                </div>
+                {note && <span class="note-lead" aria-hidden="true" />}
+                {note && (
+                  <aside class="note" aria-label={`Note ${note}`}>
+                    <p class="meta">
+                      {note} / {highlight.label && `${capital(highlight.label)} / `}
+                      {formatDate(highlight.date)}
+                    </p>
+                    <p>{highlight.note}</p>
+                  </aside>
+                )}
+              </div>
+            );
+          })
+        }
+      </article>
+    </div>
+    <section class="post-close" aria-label="After reading">
+      <div class="shell">
+        <div class="edition-close">
+          {
+            data.closing && (
+              <>
+                <p class="eyebrow">Tomas / {formatDate(data.lastAnnotated)}</p>
+                <h2 class="related-title">What I take from it</h2>
+                <p>{data.closing}</p>
+              </>
+            )
+          }
+          <a class="button" href={data.url} rel="noopener">Read the original</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  // One line at a time: a pin draws the line from its passage to its note.
+  const pins = [...document.querySelectorAll<HTMLButtonElement>('.note-pin')];
+  pins.forEach((pin) =>
+    pin.addEventListener('click', () => {
+      const on = pin.getAttribute('aria-pressed') !== 'true';
+      pins.forEach((other) => other.setAttribute('aria-pressed', String(on && other === pin)));
+    }),
+  );
+</script>

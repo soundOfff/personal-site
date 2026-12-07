@@ -1515,6 +1515,237 @@ main:focus {
   background: repeating-linear-gradient(90deg, var(--blue) 0 12px, transparent 12px 15px);
 }
 
+/* Library: three voices that never look alike. The source is serif, a bridge is small and
+   muted, and anything Tomas wrote is sans with a blue mark. */
+
+.library {
+  display: grid;
+  gap: 70px;
+  padding-block: 20px 90px;
+}
+.library .post-card-top .meta {
+  max-width: 60%;
+}
+.shelf {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.shelf li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 5fr) minmax(0, 6fr) 110px;
+  gap: 8px 24px;
+  align-items: baseline;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.shelf h3 {
+  margin-bottom: 6px;
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.shelf .meta {
+  color: var(--muted);
+}
+.shelf li > .meta:last-child {
+  text-align: right;
+}
+.shelf p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.journal-results > .small-link {
+  margin-top: 40px;
+}
+.article-top .dek a,
+.bridge a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.essay-map {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  padding-block: 16px 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.essay-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.essay-cells span,
+.essay-key span::before {
+  width: 12px;
+  height: 12px;
+  background: var(--rule-2);
+}
+.essay-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: var(--muted);
+}
+.essay-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.essay-key span::before {
+  content: '';
+}
+.essay-cells .quoted,
+.essay-key .quoted::before {
+  background: var(--ink);
+}
+.essay-key .mine::before {
+  background: var(--blue);
+}
+.edition {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  max-width: 1050px;
+  margin: 65px auto 90px;
+}
+.edition-row {
+  display: grid;
+  grid-template-columns: minmax(0, 672px) minmax(24px, 1fr) minmax(0, 300px);
+  align-items: start;
+}
+.passage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+.passage-head .eyebrow {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.passage blockquote {
+  margin: 4px 0 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+.note-pin {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding-left: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--blue);
+}
+.note-pin::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 1px solid;
+  transition: background 0.2s;
+}
+.note-pin[aria-pressed='true']::after {
+  background: currentColor;
+}
+/* The lead and the note's rule sit on the centre line of the passage head. */
+.note-lead {
+  height: 1px;
+  margin-top: 22px;
+  background: var(--line);
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition:
+    transform 0.45s var(--ease),
+    background 0.2s;
+}
+.note {
+  grid-column: 3;
+  display: grid;
+  gap: 6px;
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.55;
+  transition: border-color 0.2s;
+}
+.note .meta,
+.addition .eyebrow,
+.edition-close .eyebrow {
+  color: var(--blue);
+}
+.edition-row:has([aria-pressed='true']) .note-lead {
+  background: var(--blue);
+  transform: none;
+}
+.edition-row:has([aria-pressed='true']) .note {
+  border-color: var(--blue);
+}
+.bridge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.bridge-cells {
+  flex: none;
+  height: 12px;
+  background: repeating-linear-gradient(90deg, var(--rule-2) 0 12px, transparent 12px 15px);
+}
+.bridge .meta {
+  flex: none;
+  color: var(--ink);
+}
+.bridge p {
+  flex: 1 1 320px;
+}
+.addition {
+  display: grid;
+  gap: 12px;
+  max-width: 672px;
+  padding-top: 14px;
+  border-top: 1px solid var(--blue);
+  font-size: 19px;
+  line-height: 1.6;
+}
+.edition-close {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 1050px;
+  margin-inline: auto;
+}
+.edition-close .eyebrow {
+  margin-bottom: 15px;
+}
+.edition-close p:not(.eyebrow) {
+  max-width: 672px;
+  margin-bottom: 28px;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
 /* Blog diagrams (src/components/diagrams) */
 
 .diagram {
@@ -1675,8 +1906,12 @@ html.flood-covered::after {
   }
   .work-card:hover h3,
   .post-card:hover h3,
+  .shelf a:hover,
   .journal-cta:hover {
     color: var(--blue);
+  }
+  .edition-row:hover .note-lead {
+    transform: none;
   }
   .chip:hover {
     border-color: var(--ink);
@@ -1755,6 +1990,26 @@ html.flood-covered::after {
   }
   .article-top {
     padding-top: 130px;
+  }
+  /* One column: each note follows its passage, so the lead has nothing to cross. */
+  .edition-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .note-lead {
+    display: none;
+  }
+  .note {
+    grid-column: 1;
+    margin-top: 14px;
+  }
+  .shelf li {
+    grid-template-columns: 40px minmax(0, 1fr);
+  }
+  .shelf li > :nth-child(n + 3) {
+    grid-column: 2;
+  }
+  .shelf li > .meta:last-child {
+    text-align: left;
   }
   .footer-art {
     height: 260px;
@@ -2154,6 +2409,21 @@ html.flood-covered::after {
   .reading blockquote {
     padding-left: 18px;
     font-size: 23px;
+  }
+  .library {
+    gap: 50px;
+    padding-bottom: 55px;
+  }
+  .edition {
+    gap: 30px;
+    margin-block: 35px 55px;
+  }
+  .passage blockquote {
+    font-size: 19px;
+  }
+  .addition,
+  .edition-close p:not(.eyebrow) {
+    font-size: 17px;
   }
   .post-close {
     padding-block: 40px;

@@ -4,8 +4,10 @@ import PixelSigil from '../../components/PixelSigil.astro';
 import PostCard from '../../components/PostCard.astro';
 import { publicPosts } from '../../lib/discovery/documents';
 import { PILLARS } from '../../lib/pillars';
+import { NAV_THRESHOLD, publicLibrary } from '../../lib/library';
 
 const posts = await publicPosts();
+const library = (await publicLibrary()).length;
 const topics = PILLARS.filter((pillar) => posts.some((post) => post.data.pillar === pillar));
 ---
 
@@ -63,6 +65,13 @@ const topics = PILLARS.filter((pillar) => posts.some((post) => post.data.pillar 
             <button class="button" type="button" id="reset-search">Clear filters</button>
           </div>
         </div>
+        {
+          library > 0 && library < NAV_THRESHOLD && (
+            <a class="small-link" href="/library">
+              The library: articles by other people, with my notes
+            </a>
+          )
+        }
       </section>
     </div>
   </main>

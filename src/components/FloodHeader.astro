@@ -1,5 +1,6 @@
 ---
 import PixelSigil from './PixelSigil.astro';
+import { NAV_THRESHOLD, publicLibrary } from '../lib/library';
 
 const path = Astro.url.pathname;
 const home = path === '/';
@@ -8,6 +9,9 @@ const links = [
   { label: 'Work', href: '/#work', section: 'work' },
   { label: 'Index', href: '/#index', section: 'index' },
   { label: 'Journal', href: '/blog', active: path.startsWith('/blog') },
+  ...((await publicLibrary()).length >= NAV_THRESHOLD
+    ? [{ label: 'Library', href: '/library', active: path.startsWith('/library') }]
+    : []),
   { label: 'Contact', href: '#contact', section: 'contact' },
 ];
 ---

@@ -1,0 +1,143 @@
+{
+  "title": "Cities and Ambition",
+  "author": "Paul Graham",
+  "url": "https://paulgraham.com/cities.html",
+  "published": "May 2008",
+  "paragraphs": 45,
+  "words": 3111,
+  "firstRead": "2026-12-07",
+  "lastAnnotated": "2026-12-07",
+  "sentence": "Placeholder. Your one sentence about this essay goes here.",
+  "type": "edition",
+  "draft": true,
+  "highlights": [
+    {
+      "paragraph": 1,
+      "quote": "Great cities attract ambitious people. You can sense it when you walk around one. In a hundred subtle ways, the city sends you a message: you could do more; you should try harder.",
+      "label": "question",
+      "note": "Placeholder. Which city first told you that you could do more, and what did it ask of you?",
+      "date": "2026-12-07",
+      "heading": "Every city"
+    },
+    {
+      "paragraph": 2,
+      "quote": "The surprising thing is how different these messages can be. New York tells you, above all: you should make more money. There are other messages too, of course. You should be hipper. You should be better looking. But the clearest message is that you should be richer.",
+      "date": "2026-12-07",
+      "heading": "New York",
+      "motif": "40.71° N 74.01° W"
+    },
+    {
+      "paragraph": 3,
+      "quote": "What I like about Boston (or rather Cambridge) is that the message there is: you should be smarter. You really should get around to reading all those books you've been meaning to.",
+      "label": "connection",
+      "note": "Placeholder. Link this to one of your own posts or to another edition. One sentence on why they belong together is enough.",
+      "date": "2026-12-07",
+      "heading": "Cambridge",
+      "motif": "42.37° N 71.11° W"
+    },
+    {
+      "paragraph": 4,
+      "quote": "When you ask what message a city sends, you sometimes get surprising answers. As much as they respect brains in Silicon Valley, the message the Valley sends is: you should be more powerful.",
+      "date": "2026-12-07",
+      "heading": "Silicon Valley",
+      "motif": "37.44° N 122.14° W"
+    },
+    {
+      "paragraph": 6,
+      "quote": "How much does it matter what message a city sends? Empirically, the answer seems to be: a lot. You might think that if you had enough strength of mind to do great things, you'd be able to transcend your environment. Where you live should make at most a couple percent difference. But if you look at the historical evidence, it seems to matter more than that. Most people who did great things were clumped together in a few places where that sort of thing was done at the time.",
+      "label": "disagree",
+      "note": "Placeholder. Do you accept the evidence? He counts where great work was done in the past. A long note fits here: say where the argument is weak, give the case that does not fit, and say what you would claim in its place. He wrote this in 2008. Has anything since then changed the answer for you?",
+      "date": "2026-12-07",
+      "heading": "Every city"
+    },
+    {
+      "paragraph": 8,
+      "quote": "If even someone with the same natural ability as Leonardo couldn't beat the force of environment, do you suppose you can?",
+      "label": "question",
+      "note": "Placeholder. He asks whether you can beat the force of environment. What is your honest answer today? Write the question this passage leaves you with, in two or three sentences.",
+      "date": "2026-12-07",
+      "heading": "Milan",
+      "motif": "45.46° N 9.19° E"
+    },
+    {
+      "paragraph": 16,
+      "quote": "One of the exhilarating things about coming back to Cambridge every spring is walking through the streets at dusk, when you can see into the houses. When you walk through Palo Alto in the evening, you see nothing but the blue glow of TVs. In Cambridge you see shelves full of promising-looking books. […]",
+      "date": "2026-12-07",
+      "heading": "Cambridge",
+      "motif": "42.37° N 71.11° W"
+    },
+    {
+      "paragraph": 17,
+      "quote": "A city speaks to you mostly by accident — in things you see through windows, in conversations you overhear. It's not something you have to seek out, but something you can't turn off. […]",
+      "label": "experience",
+      "note": "Placeholder. What do you overhear where you live? Name one conversation, or one thing seen through a window, that told you what people there care about.",
+      "date": "2026-12-07",
+      "heading": "Every city"
+    },
+    {
+      "paragraph": 19,
+      "quote": "No matter how determined you are, it's hard not to be influenced by the people around you. It's not so much that you do whatever a city expects of you, but that you get discouraged when no one around you cares about the same things you do.",
+      "label": "experience",
+      "note": "Placeholder. He says people stop when nobody near them cares about the same work. Has that happened to you? A long experience note fits here: when it was, what you were building, who was around you, and what kept you going or made you stop.",
+      "date": "2026-12-07",
+      "heading": "Every city"
+    },
+    {
+      "paragraph": 32,
+      "quote": "My immediate reaction to this list is that it makes me slightly queasy. I'd always considered ambition a good thing, but I realize now that was because I'd always implicitly understood it to mean ambition in the areas I cared about. When you list everything ambitious people are ambitious about, it's not so pretty.",
+      "label": "disagree",
+      "note": "Placeholder. Does the list make you queasy too, or do you read it another way?",
+      "date": "2026-12-07",
+      "heading": "Every city"
+    },
+    {
+      "paragraph": 37,
+      "quote": "Does anyone who wants to do great work have to live in a great city? No; all great cities inspire some sort of ambition, but they aren't the only places that do. For some kinds of work, all you need is a handful of talented colleagues.",
+      "label": "experience",
+      "note": "Placeholder. He answers no: a handful of talented colleagues can be enough. What does Rosario tell you to be, and who is your handful?",
+      "date": "2026-12-07",
+      "heading": "Smaller places"
+    },
+    {
+      "paragraph": 44,
+      "quote": "[…] You'll probably have to find the city where you feel at home to know what sort of ambition you have.",
+      "label": "connection",
+      "note": "Placeholder. Link the edition or post you would read next after this one.",
+      "date": "2026-12-07",
+      "heading": "Your city"
+    }
+  ],
+  "bridges": [
+    { "paragraph": 0, "text": "The epigraph, from Mark Twain." },
+    { "paragraph": 5, "text": "How the Valley's message differs from New York's." },
+    {
+      "paragraph": 7,
+      "text": "The Milanese Leonardo. Milan was as big as Florence, yet the painters you have heard of came from Florence."
+    },
+    {
+      "paragraph": 9,
+      "text": "Berkeley tells you to live better, Cambridge is the intellectual capital, and he would not bet on the internet replacing place."
+    },
+    {
+      "paragraph": 18,
+      "text": "A friend's complaint about the low quality of the eavesdropping in Silicon Valley."
+    },
+    {
+      "paragraph": 20,
+      "text": "Each city has room for one kind of ambition. Then Los Angeles, Washington, San Francisco, Paris and London, and his full list of messages."
+    },
+    { "paragraph": 33, "text": "How the list has changed in a hundred years." },
+    {
+      "paragraph": 38,
+      "text": "Which fields need a great city, which years of a career matter, and why to try several places when you are young."
+    }
+  ],
+  "additions": [
+    {
+      "after": 8,
+      "text": "Placeholder for a paragraph of your own. This is where you extend the essay instead of reacting to it. One idea of yours, written as a full paragraph of about eighty words, sits in the main column and is marked as yours. A possible subject: what the essay leaves out about the place you work from, and what you would add to his list because of it.",
+      "date": "2026-12-07"
+    }
+  ],
+  "closing": "Placeholder. Three or four sentences in your own words: what you believe now that you did not believe before, and one thing you will do because of it."
+}

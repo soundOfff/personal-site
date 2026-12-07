@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PixelSigil from '../../components/PixelSigil.astro';
+import { formatDate, isEdition, publicLibrary } from '../../lib/library';
+
+const entries = await publicLibrary();
+const editions = entries.filter(isEdition);
+const shelf = entries.filter((entry) => !isEdition(entry));
+const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
+---
+
+<BaseLayout
+  title="Library · Tomas Brasca"
+  description="Articles other people wrote, kept with my highlights and notes."
+  noindex={entries.length === 0}
+>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+      <header class="page-head">
+        <p class="eyebrow">The library</p>
+        <h1>Reading<br /><span class="ghost">with notes.</span></h1>
+        <div class="head-bottom">
+          <p>
+            Articles other people wrote, kept with my highlights<br />and notes. The quoted words
+            are theirs.
+          </p>
+          <span class="meta">
+            {count(editions.length, 'edition')} / {shelf.length} on the shelf
+          </span>
+        </div>
+      </header>
+      <div class="library">
+        {
+          entries.length === 0 && (
+            <div class="empty">
+              <PixelSigil star />
+              <h2>Nothing on the shelf yet.</h2>
+              <p>The first annotated edition is in the works.</p>
+              <a class="button" href="/blog">
+                Read the journal
+              </a>
+            </div>
+          )
+        }
+        {
+          editions.length > 0 && (
+            <section aria-labelledby="editions-title">
+              <h2 class="related-title" id="editions-title">
+                Annotated editions
+              </h2>
+              <div class="post-grid">
+                {editions.map((entry) => {
+                  const notes = entry.data.highlights.filter((item) => item.note).length;
+                  return (
+                    <a class="post-card featured" href={`/library/${entry.id}`}>
+                      <div class="post-card-top">
+                        <PixelSigil slug={entry.id} />
+                        <span class="meta">
+                          {entry.data.author}
+                          <br />
+                          {entry.data.published}
+                        </span>
+                      </div>
+                      <h3>{entry.data.title}</h3>
+                      <p>{entry.data.sentence}</p>
+                      <div class="post-card-bottom">
+                        <span class="meta">
+                          {count(entry.data.highlights.length, 'passage')} / {count(notes, 'note')}
+                        </span>
+                        <span class="meta">
+                          Annotated{' '}
+                          <time datetime={entry.data.lastAnnotated.toISOString()}>
+                            {formatDate(entry.data.lastAnnotated)}
+                          </time>
+                        </span>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </section>
+          )
+        }
+        {
+          shelf.length > 0 && (
+            <section aria-labelledby="shelf-title">
+              <h2 class="related-title" id="shelf-title">
+                The shelf
+              </h2>
+              <ol class="shelf">
+                {shelf.map((entry, i) => (
+                  <li>
+                    <span class="meta">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3>
+                        <a href={entry.data.url} rel="noopener">
+                          {entry.data.title}
+                        </a>
+                      </h3>
+                      <span class="meta">
+                        {entry.data.author}
+                        {entry.data.published && ` / ${entry.data.published}`}
+                      </span>
+                    </div>
+                    <p>{entry.data.sentence}</p>
+                    <span class="meta">
+                      Read{' '}
+                      <time datetime={entry.data.firstRead.toISOString()}>
+                        {formatDate(entry.data.firstRead)}
+                      </time>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+      </div>
+    </div>
+  </main>
+</BaseLayout>
