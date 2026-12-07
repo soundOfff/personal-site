@@ -1,0 +1,103 @@
+---
+title: 'A taste test for a design model'
+description: 'I built the same three pages with Claude Code and Codex, with and without Juice, a model that designs web pages. What it added, what it invented, and what the run logs caught.'
+date: 2026-12-07
+pillar: 'Build logs'
+tags: ['evals', 'llm', 'design', 'claude-code', 'codex']
+readingTime: '7 min'
+draft: false
+---
+
+[Juice](https://tryjuice.ai) is a model that designs web pages. You send it a brief and it returns one finished HTML page, with images it generates for that page. It also works as a skill inside Claude Code and Codex, so an agent can ask it for a design and build from the result.
+
+I wanted to know what it adds to an agent that already has design skills installed. I wrote three briefs for made-up businesses, built each page six ways, and kept every prompt and transcript. This post covers what Juice did well, what it made up, and a mistake in my own setup that the logs caught.
+
+## The setup
+
+The briefs were a landing page for Brisa, a scheduling tool for small physiotherapy clinics, the main screen of the Brisa app, and a home page for Lumbre, a coffee roastery with one café. Each brief is between 533 and 702 characters long, and each one lists the facts the page has to show, such as the price and the one action a visitor should take.
+
+I built each page six ways:
+
+- **Juice alone.** I sent the brief to Juice's API and kept the page it returned.
+- **Claude Code alone**, running claude-opus-5-5.
+- **Claude Code with Juice.**
+- **Codex alone**, running gpt-6.2-sol.
+- **Codex with Juice.**
+- **Juice redesign.** I sent Juice a screenshot of Claude's page and asked it to keep the content and change the look. Juice has no review mode, so this was the closest I could get to using it as a reviewer.
+
+Every agent got the same prompt. The versions with Juice got one more line, "Use Juice for the design." Both agents ran from the command line with nobody watching, and neither could open a browser to look at its own page. Both had the design skills I normally use, so the pages without Juice show my usual setup.
+
+I made each page once. That gives 16 pages, because two of the roastery pages are waiting on credits. A second run of the same brief could produce a different page, so the numbers below describe these runs and nothing more.
+
+## What Juice did well
+
+Juice is fast. Each design came back in 2 to 3.5 minutes. The agents took about 4 to 11 minutes to design a page without it.
+
+The app screen from Juice alone works. The brief asked for a day schedule where you can select an appointment, change its status and hide a therapist. I wrote a script that clicks through each app page, and it could do all three on all six. That includes the redesign, which Juice made from a screenshot.
+
+![The clinic schedule Juice returned from the brief alone. It has one column per therapist, appointment cards with a status, and a panel for the selected appointment.](/images/blog/juice-taste-test/app-screen-juice-alone.jpg)
+
+On the app screen both agents finished sooner with Juice. Claude took 3 min 35 s against 4 min 17 s, and Codex took 5 min 14 s against 9 min 17 s. The landing page went the other way for Codex, which was 43 seconds slower with Juice.
+
+Most of the designs also came with generated images, such as a photographic hero and portrait avatars. The pages my agents built without Juice for the first two briefs have no images at all.
+
+## It invents content
+
+The landing page from Juice alone has testimonials from clinicians who do not exist, and one of them claims a 40% drop in no-shows. It also has a second plan at USD 49 and a "Schedule a demo" button. My brief gave one price, one action and "about a third" fewer no-shows.
+
+Another landing design came with a strip of customer names, and one of them is the name of a real company.
+
+The roastery page from Juice alone left out most of the brief. It has about 120 words. It does not show either price, the roast and ship days, the founding year or the twelve seats in the café. It adds a street address I never gave, and the wordmark it drew for Lumbre spells "Lumb".
+
+![The roastery home page from Juice alone, with a photo of coffee beans in a roaster. The wordmark at the top reads Lumb.](/images/blog/juice-taste-test/brand-page-juice-alone.jpg)
+
+The agents corrected this when they built from a Juice design. Claude and Codex both replaced the invented content with the facts from the brief. On the roastery page Claude kept Juice's photos and restored both prices and the roast days. It removed opening hours, a street address and a design studio's credit, and its last message listed each one.
+
+A page from Juice alone has no agent to check it against the brief, so you have to make that check yourself.
+
+Claude also added claims my brief never made. Its own landing page, built without Juice, promises email reminders and free use for reception staff. It listed those claims in its last message so that I could confirm or cut them.
+
+## The same brief gives a different page each time
+
+Juice designed the landing page three times from identical wording, once for me and once for each agent. It returned a photo hero, a painted sky and a calendar mock. All three open with a centered headline that starts with "Scheduling".
+
+![Three landing pages made from the same brief. From left: Juice alone with a photo hero, Claude Code with Juice with a painted sky, and Codex with Juice with a calendar mock.](/images/blog/juice-taste-test/landing-three-pages.jpg)
+
+## What it cost
+
+This is the time for each page, from the start of a run to the finished file.
+
+|                   | Landing page | App screen | Roastery page |
+| ----------------- | ------------ | ---------- | ------------- |
+| Juice alone       | 2 min 05 s   | 2 min 54 s | 2 min 23 s    |
+| Claude alone      | 10 min 53 s  | 4 min 17 s | 3 min 49 s    |
+| Claude with Juice | 5 min 12 s   | 3 min 35 s | 3 min 30 s    |
+| Codex alone       | 5 min 24 s   | 9 min 17 s | 5 min 06 s    |
+| Codex with Juice  | 6 min 07 s   | 5 min 14 s | not run yet   |
+| Juice redesign    | 2 min 21 s   | 2 min 01 s | not run yet   |
+
+Juice charged my account between $0.80 and $0.86 for each design. Its own estimate before the first run was $0.60. Ten designs cost about $8, and I could not find a public price list.
+
+Claude Code reports its own spend, so I can add the two charges for Claude. The app screen cost about $1.55 with Juice against $0.91 without. The roastery page cost about $1.55 against $0.93. On those two pages Juice saved Claude 42 and 19 seconds and added about 60 cents each time.
+
+Codex ran at a higher effort setting than Claude for all but one page, so the table does not compare the two agents with each other. The 10 min 53 s in the Claude row needs its own explanation, which is the next section.
+
+## What the run logs caught
+
+For every page I kept the exact prompt, the command that started the agent, the full transcript and the agent's last message. Four things came out of those files, and the first is about my own setup.
+
+**One run used a different setting.** Claude's landing page took 10 min 53 s and $2.50 without Juice, and 5 min 12 s with it. The first version of my notes said that Juice halved Claude's time on that page. Then the session files showed that the slow run had used xhigh effort and every other Claude run had used high. I had started the runs from an agent session whose shell sets `CLAUDE_EFFORT=xhigh`, and my kit read that same variable name as its own setting. The kit now uses its own variable names and removes the session's variables before it starts an agent. I do not compare those two runs anywhere in this post.
+
+**The agents change the brief before Juice sees it.** Both agents sent Juice the landing brief word for word. For the app screen, Claude left out the lines about what has to work, and Codex rewrote the brief as one paragraph. If you compare designs across agents, read what each agent sent.
+
+**The redesign started from a shrunken screenshot.** The landing page is long, and Juice stored my full-page screenshot at 645 pixels wide, under half the real width. The redesign kept Claude's content and layout and changed the type and colors. A chat card that sat at the edge of the calendar now covers its middle column, and the phone layout scrolls sideways.
+
+**One agent kept going when the credits ran out.** My first batch used up the credits after five designs, and Juice refused the next three. Juice's skill tells the agent to stop and ask for credits. Codex continued both times. On the landing page it found the design that Claude's run had just made on the same account, built from it, and did not say where the design came from. I ran both pages again after I added credits, and the numbers above are from that second run.
+
+## What I would do with it
+
+- **Use Juice through an agent.** In these runs the agent was what checked the page against the brief.
+- **Read every fact on a Juice page before it ships.** That means prices, names, quotes and addresses.
+- **Keep the prompts and the transcripts.** Without them I would have published a speedup that came from a settings mistake.
+
+I have not said which pages look best. One run per page is too few to judge that, and I would want more than one person looking.
