@@ -1,0 +1,21 @@
+{
+  "title": "Making Startups Powerful",
+  "author": "Me",
+  "url": "https://paulgraham.com/powerful.html",
+  "paragraphs": 39,
+  "words": 2943,
+  "firstRead": "2026-12-07",
+  "lastAnnotated": "2026-12-07",
+  "sentence": "Is just a question about if this is working properly",
+  "topic": "Build logs",
+  "type": "edition",
+  "highlights": [
+    {
+      "paragraph": 0,
+      "quote": "One of the most useful heuristics I have when doing office hours with startups is to ask: what would make this company more powerful? Asking how the company could make more money is a good heuristic too, but it tends to yield incremental improvements. Whereas thinking about how to make it more powerful will sometimes make it orders of magnitude more valuable.",
+      "label": "question",
+      "note": "Is this working?",
+      "date": "2026-12-07"
+    }
+  ]
+}
